@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JetHQ OS - Product Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Brand palette - exact JetHQ brand book hex values */
+  --gold: #B9986D;          /* primary brand */
+  --gold-light: #C9AC85;
+  --gold-deep: #9B7E52;
+  --gold-pale: #EEE2CB;
+  --slate: #262626;         /* brand dark */
+  --slate-soft: #2E2E2E;
+  --slate-hover: #3A3A3A;
+  --grey-mid: #414649;      /* brand secondary */
+  --grey-light: #CFCFCF;    /* brand tertiary */
+  --teal: #3DABAF;          /* brand accent - use sparingly */
+  --teal-pale: #D8EEEF;
+
+  /* Surfaces */
+  --bg: #F4EFE5;
+  --bg-soft: #EAE3D2;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #262626;
+  --bg-sidebar-hover: #2E2E2E;
+  --bg-sidebar-active: #3A3A3A;
+
+  /* Legacy aliases (keep code working) */
+  --brand: #262626;
+  --brand-dark: #1A1A1A;
+
+  /* Text */
+  --text: #262626;
+  --text-muted: #6B6862;
+  --text-on-dark: #EEE2CB;
+  --text-on-dark-muted: #A89880;
+
+  /* Lines */
+  --border: #DDD4C2;
+  --border-soft: #E8E0CE;
+
+  /* Status */
+  --live: #4A7C59;
+  --live-bg: #DCE9DE;
+
+  /* Phase tonal scale - all derived from brand gold */
+  --p2: #B9986D;
+  --p2-bg: #EEE2CB;
+  --p3: #9E7A4A;
+  --p3-bg: #E8D5B4;
+  --p4: #7A5E3A;
+  --p4-bg: #DDC9A4;
+  --p5: #5C4A2E;
+  --p5-bg: #CFB994;
+
+  --shadow-sm: 0 1px 2px rgba(38, 38, 38, 0.05);
+  --shadow: 0 2px 8px rgba(38, 38, 38, 0.08), 0 1px 2px rgba(38, 38, 38, 0.04);
+  --shadow-lg: 0 10px 30px rgba(38, 38, 38, 0.1), 0 2px 6px rgba(38, 38, 38, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.serif { font-family: 'Merriweather', serif; font-weight: 400; }
+.mono { font-family: 'Montserrat', sans-serif; }
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ============ SIDEBAR ============ */
+.sidebar {
+  background: var(--bg-sidebar);
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background-image:
+    radial-gradient(ellipse 200px 40px at 30% 90%, rgba(185, 152, 109, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 160px 32px at 30% 100%, rgba(185, 152, 109, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 280px 56px at 80% 80%, rgba(185, 152, 109, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.brand {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid rgba(184, 153, 104, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-text .name {
+  font-family: 'Merriweather', serif;
+  font-weight: 400;
+  font-size: 23px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  display: flex;
+  gap: 0;
+}
+
+.brand-text .name .jet { color: #EEE2CB; }
+.brand-text .name .hq { color: #B9986D; }
+
+.brand-text .sub {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  color: #A89880;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+}
+
+.nav::-webkit-scrollbar { width: 6px; }
+.nav::-webkit-scrollbar-thumb { background: rgba(184, 153, 104, 0.2); border-radius: 3px; }
+
+.nav-section {
+  margin-bottom: 20px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: var(--text-on-dark-muted);
+  text-transform: uppercase;
+  padding: 0 12px 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-on-dark);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 1px;
+}
+
+.nav-item:hover { background: var(--bg-sidebar-hover); }
+.nav-item.active {
+  background: var(--bg-sidebar-active);
+  color: var(--gold-light);
+  font-weight: 500;
+}
+.nav-item.active .nav-item-left::before { background: var(--gold); }
+
+.nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.nav-item-left::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 14px;
+  background: transparent;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+
+.nav-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  color: var(--text-on-dark-muted);
+  min-width: 16px;
+}
+
+.nav-item.active .nav-num { color: var(--gold); }
+
+.phase-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+}
+
+.pill-live { background: rgba(74, 124, 89, 0.2); color: #8FCBA0; }
+.pill-p2 { background: rgba(184, 153, 104, 0.18); color: var(--gold-light); }
+.pill-p3 { background: rgba(184, 153, 104, 0.12); color: #C9A878; }
+.pill-p4 { background: rgba(184, 153, 104, 0.08); color: #A88E62; }
+.pill-p5 { background: rgba(184, 153, 104, 0.06); color: #8C7548; }
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(184, 153, 104, 0.15);
+  font-size: 11px;
+  color: var(--text-on-dark-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-footer .supernal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.supernal-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ============ MAIN ============ */
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 36px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.search {
+  flex: 1;
+  max-width: 520px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 9px 14px 9px 38px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.15s;
+}
+
+.search input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 153, 104, 0.15);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--gold) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.user-chip .who {
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.user-chip .who strong { font-weight: 500; display: block; }
+.user-chip .who small { font-size: 10px; color: var(--text-muted); }
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 48px 80px;
+}
+
+.content::-webkit-scrollbar { width: 10px; }
+.content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+.content::-webkit-scrollbar-thumb:hover { background: var(--gold-light); }
+
+/* Page transitions */
+.page {
+  animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ PAGE HEADERS ============ */
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-eyebrow {
+  font-family: 'Merriweather', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title {
+  font-family: 'Merriweather', serif;
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--grey-mid);
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.status-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+
+.badge-live { background: var(--live-bg); color: var(--live); }
+.badge-live .dot { background: var(--live); animation: pulse 2.4s ease-in-out infinite; }
+.badge-p2 { background: var(--p2-bg); color: var(--brand); }
+.badge-p2 .dot { background: var(--p2); }
+.badge-p3 { background: var(--p3-bg); color: var(--brand); }
+.badge-p3 .dot { background: var(--p3); }
+.badge-p4 { background: var(--p4-bg); color: var(--brand); }
+.badge-p4 .dot { background: var(--p4); }
+.badge-p5 { background: var(--p5-bg); color: var(--brand); }
+.badge-p5 .dot { background: var(--p5); }
+
+/* ============ CARDS & GRIDS ============ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+  border-color: var(--gold-light);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+@media (max-width: 1100px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ MISSION CONTROL ============ */
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.greeting-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  text-align: right;
+}
+
+.greeting-time .clock {
+  font-family: 'Merriweather', serif;
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--slate);
+  display: block;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 4px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.stat-card:hover::before { opacity: 1; }
+
+.stat-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-family: 'Merriweather', serif;
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--slate);
+  letter-spacing: 0;
+}
+
+.stat-delta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  margin-top: 8px;
+  color: var(--live);
+}
+
+.section-title {
+  font-family: 'Merriweather', serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--slate);
+  letter-spacing: 0;
+}
+
+.section-block { margin-bottom: 36px; }
+
+.activity-feed {
+  list-style: none;
+}
+
+.activity-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.activity-item:last-child { border-bottom: none; }
+
+.activity-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.activity-text {
+  flex: 1;
+  font-size: 13.5px;
+}
+
+.activity-text strong { font-weight: 500; }
+
+.activity-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.quick-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg-card);
+}
+
+.quick-link:hover {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+}
+
+.quick-link-icon {
+  width: 24px; height: 24px;
+  background: var(--gold-pale);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+}
+
+/* ============ MODULE VIEW ============ */
+.module-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.feature-check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--brand);
+}
+
+.feature-text strong {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.feature-text p { font-size: 13px; color: var(--text-muted); }
+
+/* ============ LISTINGS GRID ============ */
+.listing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.listing-img {
+  height: 140px;
+  background: linear-gradient(135deg, #C9B79A, #8C7548);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.listing-img.bell { background: linear-gradient(135deg, #D4A574, #8C5A2E); }
+.listing-img.leonardo { background: linear-gradient(135deg, #9CA8AE, #5C6B72); }
+.listing-img.gulfstream { background: linear-gradient(135deg, #1F2937, #4B5563); }
+.listing-img.falcon { background: linear-gradient(135deg, #374151, #6B7280); }
+.listing-img.citation { background: linear-gradient(135deg, #B9986D, #5C4A2E); }
+
+.listing-body { padding: 14px 16px; }
+.listing-title { font-weight: 500; font-size: 13.5px; margin-bottom: 4px; }
+.listing-meta { font-size: 11.5px; color: var(--text-muted); display: flex; gap: 10px; }
+
+/* ============ HUB PLACEHOLDER ============ */
+.hub-placeholder {
+  border: 1.5px dashed var(--gold);
+  border-radius: 14px;
+  background: var(--bg-soft);
+  padding: 56px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hub-placeholder-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.hub-placeholder-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.hub-placeholder-title {
+  font-family: 'Merriweather', serif;
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--slate);
+  max-width: 560px;
+}
+.hub-placeholder-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+/* ============ SOP SWIMLANES ============ */
+.swimlane-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.swimlane {
+  flex: 1;
+  min-width: 180px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.swimlane-header {
+  padding: 12px 14px;
+  background: var(--brand);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.swimlane-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.sop-card {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  border-left: 3px solid;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sop-card:hover { background: var(--gold-pale); transform: translateX(2px); }
+
+.sop-sales { border-color: #4B5563; background: #F3F4F6; }
+.sop-se { border-color: #5EA88F; background: #DCEDE7; }
+.sop-marketing { border-color: #5EA8B5; background: #DCEAEC; }
+.sop-legal { border-color: #D17A7A; background: #F5DCDC; }
+.sop-ops { border-color: #8B85D4; background: #E2DEF5; }
+
+.sop-dept {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ============ PEOPLE GRID ============ */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.person-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.person-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.person-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, var(--gold-light), var(--brand));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.person-name { font-weight: 500; font-size: 13px; margin-bottom: 2px; }
+.person-role { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+.person-loc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.person-online {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--live);
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* ============ TIMELINE ============ */
+.timeline-track {
+  position: relative;
+  margin: 40px 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 24px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+.timeline-line-fill {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  width: 18%;
+  height: 2px;
+  background: var(--gold);
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+.phase {
+  text-align: center;
+  position: relative;
+}
+
+.phase-dot {
+  width: 48px; height: 48px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.phase.done .phase-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+.phase-title {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.phase-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.phase-modules {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 0 8px;
+  line-height: 1.5;
+}
+
+.phase-modules li {
+  list-style: none;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.phase-modules li:last-child { border: none; }
+
+/* ============ VISION ============ */
+.principle {
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.principle::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+}
+
+.principle-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.principle-title {
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.principle-body {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ============ ASK JETHQ ============ */
+.ask-hero {
+  background: linear-gradient(135deg, #262626 0%, #1A1A1A 100%);
+  border-radius: 16px;
+  padding: 56px 48px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.topo-bg-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ask-hero-inner { position: relative; z-index: 1; }
+
+.ask-hero::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(184, 153, 104, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ask-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(185, 152, 109, 0.35);
+  color: white;
+  padding: 18px 24px;
+  border-radius: 10px;
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  margin: 24px 0 28px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ask-input:focus {
+  border-color: var(--teal);
+  background: rgba(61, 171, 175, 0.05);
+}
+
+.ask-input::placeholder { color: rgba(238, 226, 203, 0.55); }
+
+.example-q {
+  display: block;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(185, 152, 109, 0.2);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.18s;
+  color: var(--text-on-dark);
+  font-family: 'Merriweather', serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.example-q:hover {
+  background: rgba(185, 152, 109, 0.12);
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* ============ COVER ============ */
+.cover-hero {
+  text-align: center;
+  padding: 64px 0 56px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.topo-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.cover-hero > *:not(.topo-bg) { position: relative; z-index: 1; }
+
+.cover-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.cover-title {
+  font-family: 'Merriweather', serif;
+  font-weight: 300;
+  font-size: 80px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  color: var(--slate);
+}
+
+.cover-title .jet { color: var(--slate); }
+.cover-title .hq { color: var(--gold); }
+.cover-title .os {
+  color: var(--gold);
+  margin-left: 0.35em;
+  letter-spacing: 3px;
+}
+
+.cover-sub {
+  font-family: 'Merriweather', serif;
+  font-size: 22px;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 640px;
+  margin: 0 auto 32px;
+  line-height: 1.4;
+}
+
+.cover-meta {
+  display: inline-flex;
+  gap: 32px;
+  padding: 16px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12.5px;
+}
+
+.cover-meta div { display: flex; flex-direction: column; gap: 2px; }
+.cover-meta .label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.cover-meta .value { font-weight: 500; }
+
+/* ============ CALENDAR ============ */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.cal-day {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 90px;
+  font-size: 11px;
+}
+
+.cal-day-num {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.cal-event {
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  margin-bottom: 3px;
+  background: var(--gold-pale);
+  color: var(--brand);
+  border-left: 2px solid var(--gold);
+}
+
+.tz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.tz-card {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tz-time {
+  font-family: 'Merriweather', serif;
+  font-size: 24px;
+  margin-bottom: 2px;
+}
+
+.tz-time small {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.tz-city {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.tz-online .tz-time { color: var(--brand); }
+.tz-online::before {
+  content: '●';
+  color: var(--live);
+  font-size: 8px;
+  margin-right: 4px;
+}
+
+/* ============ TOOLS GRID ============ */
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tool-card:hover {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  transform: translateY(-2px);
+}
+
+.tool-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Merriweather', serif;
+  font-weight: 400;
+}
+
+.tool-name {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.tool-cat {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* ============ SALES CHART ============ */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--brand) 100%);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.bar:hover { opacity: 0.85; }
+
+.bar-val {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.bar-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.deals-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.deals-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.deals-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.deals-table tr:hover td { background: var(--bg-soft); }
+
+/* ============ INBOUND LEADS ============ */
+.lead-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lead-src-web { background: var(--teal-pale); color: #1F7E82; }
+.lead-src-email { background: var(--gold-pale); color: var(--gold-deep); }
+.lead-status-qualified { background: var(--slate); color: var(--gold-light); }
+.lead-status-working { background: var(--p3-bg); color: var(--gold-deep); }
+.lead-status-new { background: rgba(74,124,89,0.16); color: #3E6B4C; }
+.lead-status-nurture { background: var(--bg-soft); color: var(--text-muted); }
+.changelog-card { padding: 8px 24px; }
+.changelog-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+.changelog-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ============ HIGHLIGHT BOX ============ */
+.callout {
+  background: linear-gradient(135deg, var(--gold-pale), var(--bg-soft));
+  border: 1px solid var(--gold-light);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.callout-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+
+.callout-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.callout-body strong { color: var(--brand); }
+
+/* ============ ONBOARDING ============ */
+.onboarding-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.ob-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  position: relative;
+}
+
+.ob-step-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ob-step-title {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.ob-step ul {
+  list-style: none;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ob-step li {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ob-step li::before {
+  content: '○';
+  color: var(--gold);
+}
+
+/* ============ DECORATIVE ============ */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+  color: var(--text-muted);
+}
+
+.divider-ornament::before, .divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-ornament-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ============ COMPANY TIMELINE ============ */
+.history-track {
+  position: relative;
+  padding-left: 32px;
+  border-left: 2px solid var(--border);
+  margin-top: 24px;
+}
+
+.history-event {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.history-event::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 4px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.history-date {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.history-title {
+  font-family: 'Merriweather', serif;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.history-body { font-size: 13.5px; color: var(--text-muted); }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="56" height="32" viewBox="0 0 60 36" fill="none">
+          <line x1="1" y1="18" x2="59" y2="18" stroke="#B9986D" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="30" cy="18" r="14" stroke="#B9986D" stroke-width="1.4" fill="none"/>
+          <ellipse cx="30" cy="18" rx="14" ry="5.5" stroke="#B9986D" stroke-width="1.4" fill="none"/>
+          <ellipse cx="30" cy="18" rx="5.5" ry="14" stroke="#B9986D" stroke-width="1.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="name"><span class="jet">JET</span><span class="hq">HQ</span></div>
+        <div class="sub">Operating System</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar-footer">
+      <span>© 2026 JetHQ</span>
+      <span class="mono">v0.1</span>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input id="ask-input" placeholder="Ask JetHQ anything..." />
+        <span class="search-kbd">⌘K</span>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">JB</div>
+        <div class="who">
+          <strong>Johnny Borbone</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+// ============ NAV CONFIG ============
+const NAV = [
+  {
+    label: "Workspace",
+    items: [
+      { id: "home", num: "01", name: "Mission Control", phase: "p2", phaseLabel: "Phase 2" },
+      { id: "markets", num: "02", name: "Markets & Listings", phase: "live", phaseLabel: "Live" },
+      { id: "sop", num: "03", name: "SOP Library", phase: "p2", phaseLabel: "Phase 2" },
+      { id: "people", num: "04", name: "People Hub", phase: "p2", phaseLabel: "Phase 2" },
+      { id: "onboarding", num: "05", name: "Onboarding", phase: "p2", phaseLabel: "Phase 2" },
+      { id: "marketing", num: "06", name: "Marketing & Creative", phase: "p3", phaseLabel: "Phase 3" },
+      { id: "tools", num: "07", name: "Tools & Platforms", phase: "p3", phaseLabel: "Phase 3" },
+      { id: "calendars", num: "08", name: "Calendars", phase: "p3", phaseLabel: "Phase 3" },
+      { id: "salesops", num: "09", name: "Sales Ops", phase: "p4", phaseLabel: "Phase 4" },
+      { id: "admin", num: "10", name: "Admin & Finance", phase: "p4", phaseLabel: "Phase 4" },
+      { id: "history", num: "11", name: "Company Timeline", phase: "p5", phaseLabel: "Phase 5" },
+    ]
+  },
+  {
+    label: "Intelligence",
+    items: [
+      { id: "ask", num: "12", name: "Ask JetHQ", phase: "p5", phaseLabel: "Phase 5" },
+    ]
+  },
+  {
+    label: "Roadmap",
+    items: [
+      { id: "vision", num: "·", name: "The Vision", phase: null },
+      { id: "phases", num: "·", name: "Build Phases", phase: null },
+    ]
+  }
+];
+
+// ============ RENDER NAV ============
+function renderNav() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = NAV.map(section => `
+    <div class="nav-section">
+      <div class="nav-label">${section.label}</div>
+      ${section.items.map(item => `
+        <div class="nav-item" data-id="${item.id}">
+          <div class="nav-item-left">
+            <span class="nav-num">${item.num}</span>
+            <span>${item.name}</span>
+          </div>
+          ${item.phase ? `<span class="phase-pill pill-${item.phase}">${item.phaseLabel}</span>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  nav.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => navigate(el.dataset.id));
+  });
+}
+
+// ============ NAVIGATION ============
+function navigate(id) {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === id);
+  });
+  const content = document.getElementById('content');
+  content.innerHTML = `<div class="page">${PAGES[id]()}</div>`;
+  content.scrollTop = 0;
+  updateClock();
+}
+
+// ============ HELPERS ============
+const badge = (phase, label) => `<span class="status-badge badge-${phase}"><span class="dot"></span>${label}</span>`;
+const eyebrow = (txt) => `<div class="page-eyebrow">${txt}</div>`;
+
+function pageHeader({ eyebrow: eb, title, sub, status }) {
+  return `
+    <div class="page-header">
+      ${eb ? `<div class="page-eyebrow">${eb}</div>` : ''}
+      <h1 class="page-title">${title}</h1>
+      ${sub ? `<p class="page-subtitle">${sub}</p>` : ''}
+      ${status ? `<div class="module-meta" style="margin-top:16px">${status}</div>` : ''}
+    </div>
+  `;
+}
+
+function featureList(items) {
+  return `<ul class="feature-list">${items.map(it => `
+    <li class="feature-item">
+      <div class="feature-check">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="feature-text">
+        <strong>${it.title}</strong>
+        <p>${it.body}</p>
+      </div>
+    </li>
+  `).join('')}</ul>`;
+}
+
+// ============ PAGES ============
+const PAGES = {};
+
+// ----------- COVER / HOME -----------
+PAGES.home = () => `
+  <div class="cover-hero">
+    <svg class="topo-bg" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#B9986D" stroke-width="0.6" opacity="0.5">
+        <path d="M-50,200 Q150,160 300,180 T650,170 T900,190"/>
+        <path d="M-50,180 Q150,140 300,160 T650,150 T900,170"/>
+        <path d="M-50,160 Q150,120 300,140 T650,130 T900,150"/>
+        <path d="M-50,140 Q150,100 300,120 T650,110 T900,130"/>
+        <path d="M-50,120 Q150,80 300,100 T650,90 T900,110"/>
+        <path d="M-50,100 Q150,60 300,80 T650,70 T900,90"/>
+        <path d="M-50,80 Q150,40 300,60 T650,50 T900,70"/>
+        <path d="M-50,60 Q150,20 300,40 T650,30 T900,50"/>
+        <path d="M-50,40 Q150,0 300,20 T650,10 T900,30"/>
+        <ellipse cx="180" cy="220" rx="110" ry="22"/>
+        <ellipse cx="180" cy="220" rx="80" ry="16"/>
+        <ellipse cx="180" cy="220" rx="50" ry="10"/>
+        <ellipse cx="620" cy="60" rx="90" ry="18"/>
+        <ellipse cx="620" cy="60" rx="60" ry="12"/>
+        <ellipse cx="620" cy="60" rx="30" ry="6"/>
+      </g>
+    </svg>
+    <h1 class="cover-title"><span class="jet">JET</span><span class="hq">HQ</span><span class="os">OS</span></h1>
+  </div>
+
+  <div class="welcome">
+    <div>
+      <h2 class="section-title" style="margin:0">Mission Control preview</h2>
+      <p style="color:var(--text-muted); font-size:13.5px; margin-top:4px">What the JetHQ team would see every morning.</p>
+    </div>
+    <div class="greeting-time">
+      <span class="clock" id="clock">··</span>
+      <span>Charlestown, SC · Local</span>
+    </div>
+  </div>
+
+  <div class="grid-4 section-block">
+    <div class="stat-card">
+      <div class="stat-label">Active Listings</div>
+      <div class="stat-value">17</div>
+      <div class="stat-delta">+3 this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">FMVs Generated</div>
+      <div class="stat-value">42</div>
+      <div class="stat-delta">+12 vs last week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Deals YTD</div>
+      <div class="stat-value">8</div>
+      <div class="stat-delta">$94M closed value</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Team Online</div>
+      <div class="stat-value">12 / 24</div>
+      <div class="stat-delta">Across 6 time zones</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="section-block">
+      <h3 class="section-title">Live Activity</h3>
+      <ul class="activity-feed">
+        <li class="activity-item">
+          <span class="activity-dot"></span>
+          <div class="activity-text">
+            <div><strong>Nina</strong> launched the 2017 Bell 407GXP</div>
+            <div class="activity-time">Ordos City, China · 8 min ago</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <span class="activity-dot"></span>
+          <div class="activity-text">
+            <div><strong>Chris Hancock & Garett</strong> closed the G800 SN 88022</div>
+            <div class="activity-time">Coeur d'Alene · 1 hour ago</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <span class="activity-dot"></span>
+          <div class="activity-text">
+            <div><strong>FMV</strong> generated for 2015 Gulfstream G280 SN 2060</div>
+            <div class="activity-time">Auto · 2 hours ago</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <span class="activity-dot"></span>
+          <div class="activity-text">
+            <div><strong>Nathan</strong> updated status on Falcon 7X SN 73</div>
+            <div class="activity-time">Amelia Island · this morning</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="section-block">
+      <h3 class="section-title">Pinned Shortcuts</h3>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <div class="quick-link"><div class="quick-link-icon">⚡</div>Generate new FMV</div>
+        <div class="quick-link"><div class="quick-link-icon">↗</div>JetNet portal</div>
+        <div class="quick-link"><div class="quick-link-icon">◇</div>Wanted Aircraft List</div>
+        <div class="quick-link"><div class="quick-link-icon">○</div>Salesforce · My pipeline</div>
+        <div class="quick-link"><div class="quick-link-icon">▣</div>Brand book · Canva</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">What you're looking at</div>
+    <div class="callout-body">
+      This is what <strong>Mission Control</strong> would look like on day one of Phase 2. Every other module in the sidebar opens its own view inside the same shell. Use the nav to walk through them.
+    </div>
+  </div>
+`;
+
+// ----------- MARKETS -----------
+PAGES.markets = () => `
+  ${pageHeader({
+    eyebrow: 'Module 02 · Workspace',
+    title: 'Markets & Listings',
+    sub: 'The existing Hub, lifted into the new shell. This is what the JetHQ team already knows and trusts. The roadmap extends it with smarter alerts, side-by-side comparisons, and mobile-friendly FMV viewing.',
+    status: badge('live', 'Live in production')
+  })}
+
+  <div class="hub-placeholder section-block">
+    <div class="hub-placeholder-icon">⊞</div>
+    <div class="hub-placeholder-badge">Existing Hub UI · Ports in here</div>
+    <div class="hub-placeholder-title">The live listings, market tracking, and FMV tools land in this space</div>
+    <div class="hub-placeholder-body">Placeholder for the existing JetHQ Hub interface the team already uses in production. The current listings grid, market views, and FMV generation come over as-is into this new shell. Nothing about how they work changes - they simply inherit the new navigation, alerts, and mobile viewing layered on top.</div>
+  </div>
+
+  <div class="divider-ornament"><span class="divider-ornament-dot"></span></div>
+
+  <h3 class="section-title">What gets added next</h3>
+  ${featureList([
+    { title: 'Smart match alerts', body: 'New listings auto-matched against saved buyer profiles and Wanted Aircraft criteria, surfaced before the seller has to look.' },
+    { title: 'Side-by-side comparison', body: 'Compare multiple jets across spec, hours, paint year, avionics, and asking price in a single view.' },
+    { title: 'Mobile FMV viewer', body: 'Pull a branded FMV deck on a phone in a hangar without losing fidelity.' },
+    { title: 'Tracked deal rooms', body: 'Each FMV gets a private URL with view tracking, so the seller knows when the buyer opens it.' }
+  ])}
+`;
+
+// ----------- SOP LIBRARY -----------
+PAGES.sop = () => `
+  ${pageHeader({
+    eyebrow: 'Module 03 · Workspace',
+    title: 'SOP Library',
+    sub: 'Julie\'s feedback was to turn the Client Journey diagram into the front door for every SOP in the company. Each block is colored by department. Click any node to open the underlying SOP, templates, and handoffs.',
+    status: badge('p2', 'Phase 2 · Q1')
+  })}
+
+  <h3 class="section-title">Client Journey</h3>
+  <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:20px">Interactive swim lanes. Each card opens its full SOP. Colors map to the owning department.</p>
+
+  <div class="swimlane-container section-block">
+    <div class="swimlane">
+      <div class="swimlane-header">Prospecting</div>
+      <div class="swimlane-body">
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales · Sales Dir</span>Identify target prospect</div>
+        <div class="sop-card sop-marketing"><span class="sop-dept">Marketing</span>Outreach sequencing</div>
+        <div class="sop-card sop-se"><span class="sop-dept">Sales Engineers</span>Pre-call briefing</div>
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales</span>Discovery call</div>
+      </div>
+    </div>
+    <div class="swimlane">
+      <div class="swimlane-header">New Listing</div>
+      <div class="swimlane-body">
+        <div class="sop-card sop-legal"><span class="sop-dept">Legal</span>Listing agreement</div>
+        <div class="sop-card sop-marketing"><span class="sop-dept">Marketing</span>Brand-book FMV deck</div>
+        <div class="sop-card sop-se"><span class="sop-dept">Sales Engineers</span>JetNet · Vref entry</div>
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales</span>Buyer outreach</div>
+      </div>
+    </div>
+    <div class="swimlane">
+      <div class="swimlane-header">Acquisition</div>
+      <div class="swimlane-body">
+        <div class="sop-card sop-legal"><span class="sop-dept">Legal</span>LOI drafting</div>
+        <div class="sop-card sop-legal"><span class="sop-dept">Legal</span>Purchase agreement</div>
+        <div class="sop-card sop-marketing"><span class="sop-dept">Marketing</span>Buyer-facing deck</div>
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales</span>Negotiation</div>
+      </div>
+    </div>
+    <div class="swimlane">
+      <div class="swimlane-header">Transaction</div>
+      <div class="swimlane-body">
+        <div class="sop-card sop-legal"><span class="sop-dept">Legal</span>Escrow setup</div>
+        <div class="sop-card sop-legal"><span class="sop-dept">Legal</span>Title transfer</div>
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales</span>Pre-buy coordination</div>
+        <div class="sop-card sop-ops"><span class="sop-dept">Operations</span>Delivery logistics</div>
+      </div>
+    </div>
+    <div class="swimlane">
+      <div class="swimlane-header">Active</div>
+      <div class="swimlane-body">
+        <div class="sop-card sop-sales"><span class="sop-dept">Sales</span>30-day check-in</div>
+        <div class="sop-card sop-marketing"><span class="sop-dept">Marketing</span>Customer story</div>
+        <div class="sop-card sop-se"><span class="sop-dept">Sales Engineers</span>Ongoing valuation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Why this matters</div>
+    <div class="callout-body">
+      Right now SOPs live in folders. Nobody reads them. Putting the SOPs inside the journey diagram means they show up exactly when someone needs them, in the context of the work they're doing. Same pattern is reused for <strong>employee onboarding</strong>, customer renewals, and partner setup.
+    </div>
+  </div>
+`;
+
+// ----------- PEOPLE HUB -----------
+PAGES.people = () => {
+  const team = [
+    { name: 'Alejandro Alonso', role: 'Sales', loc: 'Mexico City, MX', initials: 'AA', online: false },
+    { name: 'Alvin Bok', role: 'Sales', loc: 'Kuala Lumpur, MY', initials: 'AB', online: true },
+    { name: 'Brooks Boschert', role: 'Sales', loc: 'Charleston, SC', initials: 'BB', online: true },
+    { name: 'Butch Lang', role: 'Sales', loc: 'Kansas City, MO', initials: 'BL', online: true },
+    { name: 'Cassandra Hansel', role: 'Contracts · Paralegal', loc: 'Radthrum, ID', initials: 'CH', online: true },
+    { name: 'Chris Hancock', role: 'Sales', loc: 'CT, USA', initials: 'CH', online: true },
+    { name: 'Chris Morales', role: 'Sales', loc: 'Tampa Bay, FL', initials: 'CM', online: true },
+    { name: 'Daniel Romero', role: 'Sales', loc: 'Bogota, CO', initials: 'DR', online: true },
+    { name: 'Darren Gisulga', role: 'Sales Support', loc: 'Philippines', initials: 'DG', online: false },
+    { name: 'Fernando Pardo', role: 'Sales', loc: 'Mexico City, MX', initials: 'FP', online: true },
+    { name: 'Gabriela Romero', role: 'Sales', loc: 'Bogota, CO', initials: 'GR', online: true },
+    { name: 'Garett Jerde', role: 'Sales', loc: 'Coeur d\'Alene, ID', initials: 'GJ', online: true },
+    { name: 'Grace Iroy', role: 'Support', loc: 'Philippines', initials: 'GI', online: false },
+    { name: 'Hannah Wolf', role: 'Sales', loc: 'Savannah, GA', initials: 'HW', online: true },
+    { name: 'Julie Boake', role: 'CMO', loc: 'AB, Canada', initials: 'JB', online: true },
+    { name: 'Nina Guo', role: 'Sales', loc: 'Hangzhou, CN', initials: 'NG', online: false },
+  ];
+  return `
+  ${pageHeader({
+    eyebrow: 'Module 04 · Workspace',
+    title: 'People Hub',
+    sub: 'The current Team Contact directory, made smarter. Full team grid, live org chart, expertise finder, and time-zone-aware availability.',
+    status: badge('p2', 'Phase 2 · Q1')
+  })}
+
+  <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap">
+    <div class="phase-pill pill-p2" style="font-size:11px; padding:6px 12px">All 24 teammates</div>
+    <div class="phase-pill pill-p2" style="font-size:11px; padding:6px 12px">14 online now</div>
+    <div class="phase-pill pill-p2" style="font-size:11px; padding:6px 12px">6 time zones</div>
+  </div>
+
+  <div class="people-grid section-block">
+    ${team.map(p => `
+      <div class="person-card">
+        <div class="person-avatar">${p.initials}</div>
+        <div class="person-name">${p.name}</div>
+        <div class="person-role">${p.role}</div>
+        <div class="person-loc">${p.online ? '<span class="person-online"></span>' : ''}${p.loc}</div>
+      </div>
+    `).join('')}
+  </div>
+
+  <h3 class="section-title">What's new in the Hub</h3>
+  ${featureList([
+    { title: 'Expertise finder', body: 'Search by skill or specialty. "Who handles G650s in Asia?" returns Nina + Alvin + their recent deals.' },
+    { title: 'Live org chart', body: 'Updates automatically when roles change. Reporting structure visible at a glance.' },
+    { title: 'Time-zone overlap windows', body: 'Highlights when global teammates are simultaneously online. No more "what time is it in Bogota" guessing.' },
+    { title: 'Travel and OOO context', body: 'See if someone is on the road before you ping them.' }
+  ])}
+  `;
+};
+
+// ----------- ONBOARDING -----------
+PAGES.onboarding = () => `
+  ${pageHeader({
+    eyebrow: 'Module 05 · Workspace',
+    title: 'Onboarding Hub',
+    sub: 'Julie\'s direct ask: apply the Client Journey treatment to new hires. Same swim-lane format, colored by department instead of deal stage. Plus the operational scaffolding to actually run people through it.',
+    status: badge('p2', 'Phase 2 · Q1')
+  })}
+
+  <h3 class="section-title">New Hire Journey · Hannah, Sales Hire</h3>
+
+  <div class="onboarding-timeline section-block">
+    <div class="ob-step">
+      <div class="ob-step-num">Day 1</div>
+      <div class="ob-step-title">Welcome</div>
+      <ul>
+        <li>Email and Slack setup</li>
+        <li>Hardware delivered</li>
+        <li>Buddy assigned · Butch</li>
+        <li>Welcome lunch · Charleston</li>
+      </ul>
+    </div>
+    <div class="ob-step">
+      <div class="ob-step-num">Week 1</div>
+      <div class="ob-step-title">Tools & Access</div>
+      <ul>
+        <li>Salesforce seat live</li>
+        <li>JetNet · Vref · IADA</li>
+        <li>Canva brand book tour</li>
+        <li>The Hub walkthrough</li>
+      </ul>
+    </div>
+    <div class="ob-step">
+      <div class="ob-step-num">Month 1</div>
+      <div class="ob-step-title">Ramp</div>
+      <ul>
+        <li>Industry glossary review</li>
+        <li>Shadow 5 discovery calls</li>
+        <li>First FMV generated</li>
+        <li>1:1 with CMO</li>
+      </ul>
+    </div>
+    <div class="ob-step">
+      <div class="ob-step-num">90 Days</div>
+      <div class="ob-step-title">Independence</div>
+      <ul>
+        <li>Own first listing</li>
+        <li>30-day pipeline review</li>
+        <li>Quarterly goal set</li>
+        <li>Quota activation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Why it matters</div>
+    <div class="callout-body">
+      Today, new hires spend their first two weeks figuring out where things live. The Onboarding Hub <strong>cuts ramp time meaningfully</strong> by putting the journey, the SOPs, and the tools in one place. Same shell, role-personalized content.
+    </div>
+  </div>
+`;
+
+// ----------- MARKETING -----------
+PAGES.marketing = () => `
+  ${pageHeader({
+    eyebrow: 'Module 06 · Workspace',
+    title: 'Marketing & Creative',
+    sub: 'Brand book, approved templates, photo and video asset library, and a request lane so sellers can ask marketing for an asset without bouncing into Slack or email.',
+    status: badge('p3', 'Phase 3 · Q2')
+  })}
+
+  <div class="grid-3 section-block">
+    <div class="card card-hover">
+      <div class="stat-label">Brand Book</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">JetHQ Identity</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Live link to the Canva master file already powering FMV decks.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Templates</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">28 approved</h3>
+      <p style="font-size:13px; color:var(--text-muted)">FMV decks, listing one-pagers, NBAA collateral, social tiles.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Asset Library</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">340+ assets</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Rights-cleared photo and video, indexed by tail number.</p>
+    </div>
+  </div>
+
+  ${featureList([
+    { title: 'Brand book always at hand', body: 'The Canva master that already powers FMV generation lives here too, accessible to everyone.' },
+    { title: 'Searchable asset library', body: 'Find by aircraft type, region, audience, campaign, or buyer profile.' },
+    { title: 'Marketing request lane', body: 'Sellers submit asset requests with full context. Marketing prioritizes and ships back.' },
+    { title: 'Campaign performance', body: 'Snapshot views for marketing leadership: what landed, what didn\'t, what to repeat.' }
+  ])}
+`;
+
+// ----------- SALES OPS -----------
+PAGES.salesops = () => `
+  ${pageHeader({
+    eyebrow: 'Module 07 · Workspace',
+    title: 'Sales Operations',
+    sub: 'The existing Yearly Results section, made real-time and connected to Salesforce. Inbound lead tracking, pipeline, forecast, comp, leaderboards, deal health flags.',
+    status: badge('p4', 'Phase 4 · Q3')
+  })}
+
+  <h3 class="section-title">Inbound Leads</h3>
+  <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:20px">Every lead from the JetHQ website and inbound email, captured automatically with full source attribution. No more leads buried in someone's inbox - each one lands here the moment it arrives, with a running log of every touch.</p>
+
+  <div class="grid-4 section-block">
+    <div class="card card-hover">
+      <div class="stat-label">New Leads · 7 days</div>
+      <div class="stat-value">23</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:6px">+18% vs prior week</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Source Split</div>
+      <div class="stat-value">61<span style="font-size:22px">%</span></div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:6px">14 website · 9 email</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Qualified</div>
+      <div class="stat-value">8</div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:6px">moved into pipeline</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Avg First Response</div>
+      <div class="stat-value">1.4<span style="font-size:22px">h</span></div>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:6px">auto-logged from first reply</p>
+    </div>
+  </div>
+
+  <div class="grid-2 section-block" style="align-items:start">
+    <div class="card" style="padding:0">
+      <table class="deals-table">
+        <thead><tr><th>Lead</th><th>Source</th><th>Interest</th><th>Status</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Marcus Webb</strong><br><span style="color:var(--text-muted); font-size:11.5px">Webb Capital</span></td>
+            <td><span class="lead-tag lead-src-web">Website</span></td>
+            <td>G650ER acquisition</td>
+            <td><span class="lead-tag lead-status-qualified">Qualified</span></td>
+            <td>Alvin Bok</td>
+          </tr>
+          <tr>
+            <td><strong>Diane Foster</strong><br><span style="color:var(--text-muted); font-size:11.5px">Foster AgriCorp</span></td>
+            <td><span class="lead-tag lead-src-email">Email</span></td>
+            <td>Selling Citation X</td>
+            <td><span class="lead-tag lead-status-working">Working</span></td>
+            <td>Nina Guo</td>
+          </tr>
+          <tr>
+            <td><strong>Raj Patel</strong><br><span style="color:var(--text-muted); font-size:11.5px">Meridian Logistics</span></td>
+            <td><span class="lead-tag lead-src-web">Website</span></td>
+            <td>FMV on Phenom 300</td>
+            <td><span class="lead-tag lead-status-new">New</span></td>
+            <td>Unassigned</td>
+          </tr>
+          <tr>
+            <td><strong>Caroline Hsu</strong><br><span style="color:var(--text-muted); font-size:11.5px">Pinnacle Holdings</span></td>
+            <td><span class="lead-tag lead-src-email">Email</span></td>
+            <td>Global 7500 buyer</td>
+            <td><span class="lead-tag lead-status-qualified">Qualified</span></td>
+            <td>Nathan Reed</td>
+          </tr>
+          <tr>
+            <td><strong>Tom Bradley</strong><br><span style="color:var(--text-muted); font-size:11.5px">Bradley Ranch</span></td>
+            <td><span class="lead-tag lead-src-web">Website</span></td>
+            <td>King Air 360 trade-up</td>
+            <td><span class="lead-tag lead-status-nurture">Nurture</span></td>
+            <td>Daniel Romero</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card changelog-card">
+      <h4 class="section-title" style="font-size:14px; padding-top:14px">Conversation Changelog</h4>
+      <ul class="activity-feed">
+        <li class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text">
+            Inbound reply logged - Marcus confirmed budget and asked for two comparable G650ER tails.
+            <div class="changelog-meta"><span class="changelog-name">Marcus Webb</span><span class="lead-tag lead-src-email">Email</span></div>
+            <div class="activity-time">2 hours ago · Alvin Bok</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text">
+            FMV deck sent and opened twice. Diane forwarded to her partner for review.
+            <div class="changelog-meta"><span class="changelog-name">Diane Foster</span><span class="lead-tag lead-src-email">Email</span></div>
+            <div class="activity-time">Yesterday · Nina Guo</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot" style="background:var(--teal)"></div>
+          <div class="activity-text">
+            New website form submission captured. Auto-acknowledgment sent, awaiting owner assignment.
+            <div class="changelog-meta"><span class="changelog-name">Raj Patel</span><span class="lead-tag lead-src-web">Website</span></div>
+            <div class="activity-time">5 hours ago · System</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text">
+            Discovery call completed. Caroline is a cash buyer, targeting close before year-end.
+            <div class="changelog-meta"><span class="changelog-name">Caroline Hsu</span><span class="lead-tag lead-src-email">Email</span></div>
+            <div class="activity-time">2 days ago · Nathan Reed</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-text">
+            Moved to nurture. Tom is 6-9 months out, set a quarterly check-in reminder.
+            <div class="changelog-meta"><span class="changelog-name">Tom Bradley</span><span class="lead-tag lead-src-web">Website</span></div>
+            <div class="activity-time">4 days ago · Daniel Romero</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider-ornament"><span class="divider-ornament-dot"></span></div>
+
+  <div class="grid-2 section-block">
+    <div class="card">
+      <h4 class="section-title" style="font-size:18px">Sold by JetHQ · 2026 YTD</h4>
+      <div class="bar-chart">
+        <div class="bar-col"><div class="bar" style="height:80%"><span class="bar-val">4</span></div><div class="bar-label">Feb</div></div>
+        <div class="bar-col"><div class="bar" style="height:40%"><span class="bar-val">2</span></div><div class="bar-label">Mar</div></div>
+        <div class="bar-col"><div class="bar" style="height:40%"><span class="bar-val">2</span></div><div class="bar-label">Apr</div></div>
+        <div class="bar-col"><div class="bar" style="height:20%"><span class="bar-val">1</span></div><div class="bar-label">May</div></div>
+        <div class="bar-col"><div class="bar" style="height:0"></div><div class="bar-label">Jun</div></div>
+        <div class="bar-col"><div class="bar" style="height:0"></div><div class="bar-label">Jul</div></div>
+        <div class="bar-col"><div class="bar" style="height:0"></div><div class="bar-label">Aug</div></div>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:8px">9 jets closed YTD · $94M total value</div>
+    </div>
+    <div class="card">
+      <h4 class="section-title" style="font-size:18px">Pipeline by Stage</h4>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px">
+        <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--bg-soft); border-radius:6px"><span>Discovery</span><strong>14 deals · $156M</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--gold-pale); border-radius:6px"><span>New Listing</span><strong>9 deals · $98M</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--p3-bg); border-radius:6px"><span>Acquisition</span><strong>5 deals · $62M</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--p4-bg); border-radius:6px"><span>Transaction</span><strong>3 deals · $41M</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--p5-bg); color:white; border-radius:6px"><span>Closing</span><strong>2 deals · $28M</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Recent Closes</h3>
+  <div class="card section-block" style="padding:0">
+    <table class="deals-table">
+      <thead><tr><th>Date</th><th>Model</th><th>Serial</th><th>Sold By</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">04/28/2026</td><td>G800</td><td>88022</td><td>Chris Hancock & Garett</td></tr>
+        <tr><td class="mono">04/16/2026</td><td>Global XRS</td><td>9347</td><td>Alvin Bok & Garett</td></tr>
+        <tr><td class="mono">03/19/2026</td><td>Premier 1</td><td>RB-77</td><td>Daniel Romero & Garett</td></tr>
+        <tr><td class="mono">03/17/2026</td><td>M2</td><td>1107</td><td>Nina Guo & Garett</td></tr>
+        <tr><td class="mono">02/24/2026</td><td>CL650</td><td>6134</td><td>Sanjeev Choudhary & Garett</td></tr>
+        <tr><td class="mono">02/12/2026</td><td>GV</td><td>558</td><td>Butch Lang & Alejandro</td></tr>
+      </tbody>
+    </table>
+  </div>
+`;
+
+// ----------- ADMIN -----------
+PAGES.admin = () => `
+  ${pageHeader({
+    eyebrow: 'Module 08 · Workspace',
+    title: 'Admin & Finance',
+    sub: 'The back-office workflows that everyone has to touch but nobody enjoys. Expense, PTO, travel, compliance, HR, AR visibility, all in one place.',
+    status: badge('p4', 'Phase 4 · Q3')
+  })}
+
+  <div class="grid-3 section-block">
+    <div class="card card-hover">
+      <div class="stat-label">Expenses</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Mobile-first</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Snap a receipt, file in 12 seconds.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Time Off</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Team-visible PTO</h3>
+      <p style="font-size:13px; color:var(--text-muted)">See who's out before you schedule.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Travel</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Booking + itineraries</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Tied into the company calendar.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Compliance</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Document vault</h3>
+      <p style="font-size:13px; color:var(--text-muted)">HR forms, contracts, signed agreements.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">Receivables</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Deal-linked AR</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Sellers see invoices tied to their closes.</p>
+    </div>
+    <div class="card card-hover">
+      <div class="stat-label">HR</div>
+      <h3 class="serif" style="font-size:22px; margin:6px 0">Self-service</h3>
+      <p style="font-size:13px; color:var(--text-muted)">Forms, benefits, policies, signed paperwork.</p>
+    </div>
+  </div>
+`;
+
+// ----------- TOOLS -----------
+PAGES.tools = () => {
+  const tools = [
+    { name: 'JetNet', cat: 'Market Data', i: 'J' },
+    { name: 'Vref', cat: 'Valuation', i: 'V' },
+    { name: 'IADA', cat: 'Listing', i: 'I' },
+    { name: 'Aircraft Bluebook', cat: 'Valuation', i: 'A' },
+    { name: 'Conklin & de Decker', cat: 'Operating Cost', i: 'C' },
+    { name: 'Controller', cat: 'Listing', i: 'C' },
+    { name: 'AvBuyer', cat: 'Listing', i: 'A' },
+    { name: 'GlobalAir', cat: 'Listing', i: 'G' },
+    { name: 'ASO', cat: 'Listing', i: 'A' },
+    { name: 'Leader Luxury', cat: 'Listing', i: 'L' },
+    { name: 'Trade-A-Plane', cat: 'Listing', i: 'T' },
+    { name: 'Salesforce', cat: 'CRM', i: 'S' },
+    { name: 'NBAA News', cat: 'News', i: 'N' },
+    { name: 'Canva', cat: 'Creative', i: 'C' },
+  ];
+  return `
+  ${pageHeader({
+    eyebrow: 'Module 09 · Workspace',
+    title: 'Tools & Platforms',
+    sub: 'JetHQ uses a long list of external tools. The OS becomes the launching pad, ideally with single sign-on so the team stops juggling credentials.',
+    status: badge('p3', 'Phase 3 · Q2')
+  })}
+
+  <div class="grid-4 section-block">
+    ${tools.map(t => `
+      <div class="tool-card">
+        <div class="tool-icon">${t.i}</div>
+        <div class="tool-name">${t.name}</div>
+        <div class="tool-cat">${t.cat}</div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">The unlock</div>
+    <div class="callout-body">
+      SSO across every platform JetHQ already pays for. One login. Industry news ranked by relevance to live deals. New-tool requests routed to Operations.
+    </div>
+  </div>
+  `;
+};
+
+// ----------- CALENDARS -----------
+PAGES.calendars = () => `
+  ${pageHeader({
+    eyebrow: 'Module 10 · Workspace',
+    title: 'Calendars & Events',
+    sub: 'Direct answer to Julie\'s calendar question. Company calendar, team calendars, industry events, travel calendar, and the existing time-zone clocks made smarter.',
+    status: badge('p3', 'Phase 3 · Q2')
+  })}
+
+  <h3 class="section-title">May 2026</h3>
+  <div class="cal-grid section-block">
+    <div class="cal-day"><div class="cal-day-num">12</div><div class="cal-event">NBAA prep</div></div>
+    <div class="cal-day"><div class="cal-day-num">13</div><div class="cal-event">Tech Talk · Supernal</div></div>
+    <div class="cal-day"><div class="cal-day-num">14</div><div class="cal-event">G280 inspection</div></div>
+    <div class="cal-day"><div class="cal-day-num">15</div><div class="cal-event">Garett · ID</div><div class="cal-event">Alvin → KL</div></div>
+    <div class="cal-day"><div class="cal-day-num">16</div></div>
+    <div class="cal-day"><div class="cal-day-num">17</div></div>
+    <div class="cal-day"><div class="cal-day-num">18</div><div class="cal-event">NBAA · White Plains</div></div>
+    <div class="cal-day"><div class="cal-day-num">19</div><div class="cal-event">NBAA · White Plains</div><div class="cal-event">Nina · Hangzhou call</div></div>
+    <div class="cal-day"><div class="cal-day-num">20</div><div class="cal-event">NBAA · White Plains</div></div>
+    <div class="cal-day"><div class="cal-day-num">21</div><div class="cal-event">Falcon 7X close</div></div>
+    <div class="cal-day"><div class="cal-day-num">22</div><div class="cal-event">Q2 forecast review</div></div>
+    <div class="cal-day"><div class="cal-day-num">23</div></div>
+    <div class="cal-day"><div class="cal-day-num">24</div></div>
+    <div class="cal-day"><div class="cal-day-num">25</div><div class="cal-event">Memorial Day</div></div>
+  </div>
+
+  <h3 class="section-title">Global Team · Right Now</h3>
+  <div class="tz-grid">
+    <div class="tz-card tz-online"><div class="tz-time">8:42 <small>AM</small></div><div class="tz-city">Coeur d'Alene, ID</div></div>
+    <div class="tz-card tz-online"><div class="tz-time">11:42 <small>AM</small></div><div class="tz-city">Charleston, SC</div></div>
+    <div class="tz-card tz-online"><div class="tz-time">10:42 <small>AM</small></div><div class="tz-city">Kansas City, MO</div></div>
+    <div class="tz-card tz-online"><div class="tz-time">9:42 <small>AM</small></div><div class="tz-city">Mexico City, MX</div></div>
+    <div class="tz-card tz-online"><div class="tz-time">10:42 <small>AM</small></div><div class="tz-city">Bogota, CO</div></div>
+    <div class="tz-card"><div class="tz-time">7:42 <small>PM</small></div><div class="tz-city">Dubai, AE</div></div>
+    <div class="tz-card"><div class="tz-time">11:42 <small>PM</small></div><div class="tz-city">Hangzhou, CN</div></div>
+    <div class="tz-card"><div class="tz-time">11:42 <small>PM</small></div><div class="tz-city">Kuala Lumpur, MY</div></div>
+  </div>
+`;
+
+// ----------- COMPANY HISTORY -----------
+PAGES.history = () => `
+  ${pageHeader({
+    eyebrow: 'Module 11 · Workspace',
+    title: 'Company Timeline',
+    sub: 'Founding story, hall-of-fame deals, team anniversaries, and annual review reels. The institutional memory the existing intranet was supposed to hold but never quite did.',
+    status: badge('p5', 'Phase 5 · Q4')
+  })}
+
+  <div class="history-track">
+    <div class="history-event">
+      <div class="history-date">April 2026</div>
+      <div class="history-title">G800 SN 88022 closed</div>
+      <div class="history-body">Chris Hancock and Garett close one of the highest-value transactions in JetHQ history.</div>
+    </div>
+    <div class="history-event">
+      <div class="history-date">February 2026</div>
+      <div class="history-title">Q1 record · 4 closes in one month</div>
+      <div class="history-body">G-IV 1476, G550 5163, GV 558, CL650 6134. The team's strongest February on record.</div>
+    </div>
+    <div class="history-event">
+      <div class="history-date">November 2025</div>
+      <div class="history-title">JetHQ Hub goes live with Supernal</div>
+      <div class="history-body">Market tracking, FMV generation, and Canva-branded output ship. The foundation of JetHQ OS.</div>
+    </div>
+    <div class="history-event">
+      <div class="history-date">2025</div>
+      <div class="history-title">Best year in company history</div>
+      <div class="history-body">26 jets closed across 12 months. New record for both volume and total transaction value.</div>
+    </div>
+    <div class="history-event">
+      <div class="history-date">Founding</div>
+      <div class="history-title">JetHQ takes flight</div>
+      <div class="history-body">Built on a simple thesis: elevate every part of the lifestyle, starting with how clients buy and sell jets.</div>
+    </div>
+  </div>
+`;
+
+// ----------- ASK JETHQ -----------
+PAGES.ask = () => `
+  ${pageHeader({
+    eyebrow: 'Module 12 · Intelligence',
+    title: 'Ask JetHQ',
+    sub: 'The conversational layer that makes the OS feel different from a SharePoint refresh. Natural language across every module. Saved for Phase 5 so it can draw on everything else.',
+    status: badge('p5', 'Phase 5 · Q4')
+  })}
+
+  <div class="ask-hero">
+    <svg class="topo-bg-dark" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#B9986D" stroke-width="0.6" opacity="0.3">
+        <path d="M-50,260 Q150,220 300,240 T650,230 T900,250"/>
+        <path d="M-50,240 Q150,200 300,220 T650,210 T900,230"/>
+        <path d="M-50,220 Q150,180 300,200 T650,190 T900,210"/>
+        <path d="M-50,200 Q150,160 300,180 T650,170 T900,190"/>
+        <path d="M-50,180 Q150,140 300,160 T650,150 T900,170"/>
+        <path d="M-50,160 Q150,120 300,140 T650,130 T900,150"/>
+        <ellipse cx="650" cy="80" rx="120" ry="24"/>
+        <ellipse cx="650" cy="80" rx="90" ry="18"/>
+        <ellipse cx="650" cy="80" rx="60" ry="12"/>
+        <ellipse cx="650" cy="80" rx="30" ry="6"/>
+      </g>
+    </svg>
+    <div class="ask-hero-inner">
+      <div style="font-family:'Merriweather',serif; font-size:13px; font-weight:500; letter-spacing:3px; color:var(--gold-light); margin-bottom:8px; text-transform:uppercase">Ask JetHQ</div>
+      <div style="font-family:'Merriweather',serif; font-size:34px; font-weight:400; line-height:1.2; color:#FFFFFF">One ask box. Every module. Every data source.</div>
+      <input class="ask-input" placeholder="Ask anything about your business..." />
+
+      <div style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:600; letter-spacing:2px; color:var(--teal); margin-bottom:12px; text-transform:uppercase">Try asking</div>
+      <div class="example-q">"Show me every Gulfstream we have sold since 2024 and who sold it."</div>
+      <div class="example-q">"What is Alvin working on this month and when is he traveling?"</div>
+      <div class="example-q">"Pull up the latest FMV deck for the G550 in Hangzhou."</div>
+      <div class="example-q">"Which buyers are still active on the 2017 Bell 407GXP?"</div>
+      <div class="example-q">"Draft an email to a wanted-aircraft buyer with the three closest matches."</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:32px">
+    <div class="callout-label">Why this is the differentiator</div>
+    <div class="callout-body">
+      Because every module sits on <strong>Supernal Foundation</strong>, Ask JetHQ has access to the same data the team already trusts. It's not a chatbot bolted onto a website. It's the OS, talking back.
+    </div>
+  </div>
+`;
+
+// ----------- VISION -----------
+PAGES.vision = () => `
+  ${pageHeader({
+    eyebrow: 'Roadmap · The Why',
+    title: 'The Vision',
+    sub: 'JetHQ OS is one platform every team opens first thing in the morning. The company\'s operating system, not its intranet.'
+  })}
+
+  <div class="callout">
+    <div class="callout-label">Where we are today</div>
+    <div class="callout-body">
+      The Hub is in production. Market tracking, FMV generation, branded Canva output. Adoption is real. The legacy Microsoft 365 intranet, on the other hand, is barely used because it's clunky, slow, and disconnected from daily work. JetHQ OS folds the good parts of that intranet into the Hub and adds the AI-native layer that turns it from a directory into a workspace.
+    </div>
+  </div>
+
+  <h3 class="section-title" style="margin-top:32px">Operating Principles</h3>
+  <div class="grid-2">
+    <div class="principle">
+      <div class="principle-num">01</div>
+      <div class="principle-title">One source of truth</div>
+      <div class="principle-body">Every module reads from the same underlying data. No more reconciling listings in three different places.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">02</div>
+      <div class="principle-title">Role-personalized</div>
+      <div class="principle-body">A Sales Director sees pipeline first. Marketing sees campaign performance first. A new hire sees their onboarding plan first. Same OS, different front door.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">03</div>
+      <div class="principle-title">AI-native, not AI-bolted-on</div>
+      <div class="principle-body">Agentic systems are the default way work gets done. Generating an FMV, drafting a listing, summarizing a deal: all built in.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">04</div>
+      <div class="principle-title">Replaces tools, doesn't stack</div>
+      <div class="principle-body">Goal is to retire the legacy intranet entirely, not run two systems in parallel.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">05</div>
+      <div class="principle-title">Mobile-first where it matters</div>
+      <div class="principle-body">Sellers in the field can pull an FMV, find a teammate, or check a calendar from a phone without losing fidelity.</div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">06</div>
+      <div class="principle-title">Built on Foundation</div>
+      <div class="principle-body">Every module plugs into Supernal Foundation, our data and orchestration platform. New capabilities ship in weeks, not quarters.</div>
+    </div>
+  </div>
+`;
+
+// ----------- PHASES -----------
+PAGES.phases = () => `
+  ${pageHeader({
+    eyebrow: 'Roadmap · The When',
+    title: 'Build Phases',
+    sub: 'Twelve modules over roughly twelve months. Each phase ships something usable on its own so the team feels value at every checkpoint.'
+  })}
+
+  <div class="timeline-track">
+    <div class="timeline-line"></div>
+    <div class="timeline-line-fill"></div>
+    <div class="phases">
+      <div class="phase done">
+        <div class="phase-dot">P1</div>
+        <div class="phase-title">Foundation</div>
+        <div class="phase-time">In production</div>
+        <ul class="phase-modules">
+          <li>The Hub</li>
+          <li>Market tracking</li>
+          <li>FMV engine</li>
+          <li>Canva branding</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">P2</div>
+        <div class="phase-title">The Shell</div>
+        <div class="phase-time">Q1 · Next 90 days</div>
+        <ul class="phase-modules">
+          <li>Mission Control</li>
+          <li>SOP Library</li>
+          <li>People Hub</li>
+          <li>Onboarding</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">P3</div>
+        <div class="phase-title">Daily Friction</div>
+        <div class="phase-time">Q2</div>
+        <ul class="phase-modules">
+          <li>Marketing & Creative</li>
+          <li>Calendars</li>
+          <li>Tools & Platforms · SSO</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">P4</div>
+        <div class="phase-title">Leadership View</div>
+        <div class="phase-time">Q3</div>
+        <ul class="phase-modules">
+          <li>Sales Ops</li>
+          <li>Salesforce embedded</li>
+          <li>Admin & Finance</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="phase-dot">P5</div>
+        <div class="phase-title">The Moat</div>
+        <div class="phase-time">Q4</div>
+        <ul class="phase-modules">
+          <li>Company Timeline</li>
+          <li>Ask JetHQ</li>
+          <li>Mobile polish</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px">
+    <h3 class="section-title">Why this order</h3>
+    ${featureList([
+      { title: 'Phase 2 ships against Julie\'s wishlist directly', body: 'Home-base utility, SOPs colored by department, journey treatment for onboarding, People Hub. All in one quarter.' },
+      { title: 'Phase 3 removes the daily friction', body: 'Calendars, marketing assets, SSO. Not glamorous, but the most-cited reasons people abandon the current intranet.' },
+      { title: 'Phase 4 earns its keep at the leadership level', body: 'Salesforce integration plus finance visibility makes the OS the place Garrett opens before his Monday review.' },
+      { title: 'Phase 5 is the differentiator', body: 'Ask JetHQ is what makes the system feel like an OS, not an intranet. Saved for last so it can draw on every other module.' }
+    ])}
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Next steps</div>
+    <div class="callout-body">
+      Align on phasing and priorities with Julie, Garrett, and RJ. Stand up Phase 2 scope and timeline. Schedule a design review for Mission Control mockups. Identify JetHQ owners for each module. Two weeks of work to turn this roadmap into a build.
+    </div>
+  </div>
+`;
+
+// ============ CLOCK ============
+function updateClock() {
+  const el = document.getElementById('clock');
+  if (!el) return;
+  const now = new Date();
+  const hours = now.getHours();
+  const minutes = now.getMinutes().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  const h12 = hours % 12 || 12;
+  el.textContent = `${h12}:${minutes} ${ampm}`;
+}
+
+// ============ INIT ============
+renderNav();
+navigate('home');
+updateClock();
+setInterval(updateClock, 30000);
+
+// Ask input also triggers nav
+document.getElementById('ask-input').addEventListener('focus', () => {
+  navigate('ask');
+});
+</script>
+
+</body>
+</html>
